@@ -1,0 +1,62 @@
+{
+  "agent_name": "Interview Scheduler Agent",
+  "agent_id": "69dde1f7592e00fa6ba0788e",
+  "description": "Finds available time slots on hiring manager's calendar respecting candidate time preferences, creates interview events, and sends invitations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scheduled_interviews": [
+      {
+        "candidate_name": "string",
+        "candidate_email": "string",
+        "interview_date": "string",
+        "interview_time": "string",
+        "duration_minutes": "number",
+        "timezone": "string",
+        "hiring_manager": "string",
+        "calendar_event_id": "string",
+        "status": "string"
+      }
+    ],
+    "conflicts": [
+      {
+        "candidate_name": "string",
+        "reason": "string",
+        "suggested_alternatives": [
+          "string"
+        ]
+      }
+    ],
+    "total_scheduled": "number",
+    "total_conflicts": "number",
+    "summary": "string"
+  },
+  "example_response": {
+    "scheduled_interviews": [
+      {
+        "candidate_name": "sample string",
+        "candidate_email": "sample string",
+        "interview_date": "sample string",
+        "interview_time": "sample string",
+        "duration_minutes": 0,
+        "timezone": "sample string",
+        "hiring_manager": "sample string",
+        "calendar_event_id": "sample string",
+        "status": "sample string"
+      }
+    ],
+    "conflicts": [
+      {
+        "candidate_name": "sample string",
+        "reason": "sample string",
+        "suggested_alternatives": [
+          "sample string"
+        ]
+      }
+    ],
+    "total_scheduled": 0,
+    "total_conflicts": 0,
+    "summary": "sample string"
+  }
+}

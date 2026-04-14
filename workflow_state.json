@@ -1,0 +1,46 @@
+{
+  "app_name": "RecruitScreen AI",
+  "agents": {
+    "resume_screening_agent": {
+      "agent_id": "69dde1c1362c704b51bc44f0",
+      "name": "Resume Screening Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "temperature": 0.2,
+      "capabilities": ["text"],
+      "managed_by": "69dde1e3020896c806048be4"
+    },
+    "candidate_ranking_agent": {
+      "agent_id": "69dde1c12b76e0e0eaabedae",
+      "name": "Candidate Ranking Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "temperature": 0.3,
+      "capabilities": ["text"],
+      "managed_by": "69dde1e3020896c806048be4"
+    },
+    "screening_coordinator": {
+      "agent_id": "69dde1e3020896c806048be4",
+      "name": "Screening Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "temperature": 0.3,
+      "capabilities": ["text"],
+      "managed_agents": ["69dde1c1362c704b51bc44f0", "69dde1c12b76e0e0eaabedae"]
+    },
+    "interview_scheduler_agent": {
+      "agent_id": "69dde1f7592e00fa6ba0788e",
+      "name": "Interview Scheduler Agent",
+      "type": "independent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "temperature": 0.2,
+      "capabilities": ["text"],
+      "tools": ["GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_LIST_EVENTS"]
+    }
+  },
+  "created_at": "2026-04-13"
+}

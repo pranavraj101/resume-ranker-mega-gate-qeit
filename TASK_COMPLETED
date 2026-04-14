@@ -1,0 +1,7 @@
+UI build complete for RecruitScreen AI.
+Files created:
+- app/page.tsx (composition shell with shared state, handlers, ErrorBoundary)
+- app/sections/Header.tsx (branding + sample data toggle)
+- app/sections/UploadSection.tsx (JD input, resume upload, config bar, CTA)
+- app/sections/ResultsSection.tsx (ranked table, rejected section, stats, selection)
+- app/sections/SchedulingSection.tsx (interview cards, conflicts, reset)

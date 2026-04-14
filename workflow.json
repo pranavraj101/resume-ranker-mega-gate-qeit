@@ -1,0 +1,87 @@
+{
+  "workflow_name": "RecruitScreen AI",
+  "description": "Intelligent recruitment screening and scheduling workflow with manager-subagent pattern for resume analysis and independent interview scheduling",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Resumes & JD Upload",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "screening_coordinator",
+      "type": "Agent",
+      "label": "Screening Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "69dde1e3020896c806048be4",
+      "provider": "openai",
+      "model": "gpt-5.1"
+    },
+    {
+      "id": "resume_screener",
+      "type": "Agent",
+      "label": "Resume Screening Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69dde1c1362c704b51bc44f0",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "candidate_ranker",
+      "type": "Agent",
+      "label": "Candidate Ranking Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69dde1c12b76e0e0eaabedae",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "interview_scheduler",
+      "type": "Agent",
+      "label": "Interview Scheduler",
+      "nodeCategory": "agent",
+      "agent_id": "69dde1f7592e00fa6ba0788e",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Results & Confirmations",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "screening_coordinator" },
+    { "source": "screening_coordinator", "target": "resume_screener" },
+    { "source": "screening_coordinator", "target": "candidate_ranker" },
+    { "source": "screening_coordinator", "target": "interview_scheduler" },
+    { "source": "interview_scheduler", "target": "output_node" }
+  ],
+  "agents": [
+    {
+      "name": "Resume Screening Agent",
+      "agent_id": "69dde1c1362c704b51bc44f0",
+      "type": "sub-agent",
+      "managed_by": "69dde1e3020896c806048be4"
+    },
+    {
+      "name": "Candidate Ranking Agent",
+      "agent_id": "69dde1c12b76e0e0eaabedae",
+      "type": "sub-agent",
+      "managed_by": "69dde1e3020896c806048be4"
+    },
+    {
+      "name": "Screening Coordinator",
+      "agent_id": "69dde1e3020896c806048be4",
+      "type": "manager",
+      "managed_agents": ["69dde1c1362c704b51bc44f0", "69dde1c12b76e0e0eaabedae"]
+    },
+    {
+      "name": "Interview Scheduler Agent",
+      "agent_id": "69dde1f7592e00fa6ba0788e",
+      "type": "independent",
+      "tools": ["GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_LIST_EVENTS"]
+    }
+  ]
+}

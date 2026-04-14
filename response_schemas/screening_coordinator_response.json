@@ -1,0 +1,90 @@
+{
+  "agent_name": "Screening Coordinator",
+  "agent_id": "69dde1e3020896c806048be4",
+  "description": "Coordinates resume screening and candidate ranking, aggregates results into a ranked shortlist with match scores",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "ranked_shortlist": [
+      {
+        "rank": "number",
+        "candidate_name": "string",
+        "email": "string",
+        "match_score": "number",
+        "status": "string",
+        "key_strengths": [
+          "string"
+        ],
+        "areas_of_concern": [
+          "string"
+        ],
+        "matched_criteria": [
+          "string"
+        ],
+        "screening_notes": "string",
+        "ranking_rationale": "string"
+      }
+    ],
+    "rejected_candidates": [
+      {
+        "candidate_name": "string",
+        "email": "string",
+        "unmatched_criteria": [
+          "string"
+        ],
+        "screening_notes": "string"
+      }
+    ],
+    "summary": "string",
+    "total_screened": "number",
+    "total_qualified": "number",
+    "total_rejected": "number",
+    "average_match_score": "number"
+  },
+  "example_response": {
+    "ranked_shortlist": [
+      {
+        "rank": 0,
+        "candidate_name": "sample string",
+        "email": "sample string",
+        "match_score": 0,
+        "status": "sample string",
+        "key_strengths": [
+          "sample string"
+        ],
+        "areas_of_concern": [
+          "sample string"
+        ],
+        "matched_criteria": [
+          "sample string"
+        ],
+        "screening_notes": "sample string",
+        "ranking_rationale": "sample string"
+      }
+    ],
+    "rejected_candidates": [
+      {
+        "candidate_name": "sample string",
+        "email": "sample string",
+        "unmatched_criteria": [
+          "sample string"
+        ],
+        "screening_notes": "sample string"
+      }
+    ],
+    "summary": "sample string",
+    "total_screened": 0,
+    "total_qualified": 0,
+    "total_rejected": 0,
+    "average_match_score": 0
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
